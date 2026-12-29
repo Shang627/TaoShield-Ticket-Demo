@@ -1,0 +1,34 @@
+name: Chutes ticket quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    name: Ticket app contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - run: python3 app.py
+  gate:
+    name: Live Chutes ticket acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check actual model string, ticket prompt and deployment
+        uses: Shang627/TaoShield@undefined # v0.4.0
+        with:
+          mode: live
+          config: chutes.json
+          quality-prompt: prompt.txt
+          artifact-name: live-ticket-acceptance

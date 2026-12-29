@@ -1,0 +1,14 @@
+{
+  "model": "thinkingmachines/Inkling-2-Mini-TEE,dealignai/GLM-5.3-Flash-UNCENSORED-TEE:throughput",
+  "candidates": [],
+  "policy": {
+    "mode": "strict",
+    "max_common_pct": 0,
+    "benchmark": "tickets-v1",
+    "min_pass_pct": 90,
+    "max_p95_ms": 6000,
+    "max_avg_usd": "0.0006",
+    "max_age_hours": 168
+  },
+  "budget_usd": "0.00118"
+}
