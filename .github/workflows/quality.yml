@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check actual model string, ticket prompt and deployment
-        uses: Shang627/TaoShield@undefined # v0.4.0
+        uses: Shang627/TaoShield@f406bd8bb3f11634c8dfa424cf53a92f4010fb4d # v0.4.0
         with:
           mode: live
           config: chutes.json

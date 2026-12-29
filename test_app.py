@@ -9,6 +9,12 @@ def stream(text):
 
 
 class TicketTest(unittest.TestCase):
+    def test_workflow_pin(self):
+        workflow = (ROOT / ".github/workflows/quality.yml").read_text("utf8")
+        self.assertRegex(workflow, r"uses: Shang627/TaoShield@[0-9a-f]{40} ")
+        self.assertIn("quality-prompt: prompt.txt", workflow)
+        self.assertIn("config: chutes.json", workflow)
+
     def test_runtime_contract(self):
         payload = request_for(EXAMPLE)
         cfg = json.loads((ROOT / "chutes.json").read_bytes())
